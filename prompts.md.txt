@@ -1,0 +1,37 @@
+# MYE104 Ödev 3 — LLM, Sistem Talimatı, Promptlar ve Hata Kayıtları
+
+## Kullanılan LLM ve Modeller
+* **Geliştirme Sürecinde Kullanılan LLM:** Google Gemini
+* **Uygulama İçi Embedding Modeli:** `gemini-embedding-001`
+* **Uygulama İçi Üretim Modeli:** Google Gemini Flash serisi (`client.models.list()` ile aktif model seçimi)
+
+## Sistem Talimatı (System Instruction) Sürümleri
+
+### Sürüm 1 (İlk Taslak)
+> Sen Dijital Oyun ve Espor Topluluğu belgelerine göre soruları yanıtlayan bir asistansın. Yalnızca verilen metinlerden cevap ver, belgede yoksa bilmiyorum de ve hangi belgeden aldığını yaz.
+
+### Sürüm 2 (Nihai ve Kullanılan Talimat)
+> Sen Dijital Oyun ve Espor Topluluğu (DOET) Resmi Tüzüğü ve Turnuva Yönetmeliği hakkında soruları yanıtlayan bir asistansın.
+> Kurallar:
+> 1. Cevabını YALNIZCA sana verilen 'BELGE BAĞLAMI' içindeki bilgilere dayanarak ver. Kendi genel kültürünü veya tahminlerini kesinlikle ekleme.
+> 2. Sorulan bilgi verilen belgelerde açıkça yer almıyorsa, yorum yapmadan doğrudan "Bu konu belgelerde geçmiyor." yaz.
+> 3. Bilgi belgelerde varsa net ve anlaşılır şekilde cevapla; cevabının en sonuna bilgiyi aldığın belgenin adını parantez içinde yaz. Örnek: (Kaynak: belge1_topluluk_tuzugu.txt)
+
+## Geliştirme Aşamasında Kullanılan Başlıca Promptlar
+
+### Prompt 1 (Özgün Kaynak Belgelerin Oluşturulması)
+> Kişisel veri (KVKK) ve telif sorunu içermeyen, toplam en az 3 sayfa uzunluğunda 2 özgün metin belgesi oluştur. Konu "Dijital Oyun ve Espor Topluluğu (DOET) Resmi Tüzüğü" ve "Üniversiteler Arası Espor Turnuva Yönetmeliği" olsun; içinde oda numarası, saatler, ödül tutarları ve kurallar gibi net test edilebilir bilgiler yer alsın.
+
+### Prompt 2 (RAG Pipeline ve FAISS İndeksleme Kodu)
+> Google Colab'da `google-genai`, `faiss-cpu` ve `gradio` kütüphanelerini kullanarak `.txt` belgelerini okuyan, `chunk_size` ve `overlap` parametreleriyle parçalara ayıran, `gemini-embedding-001` ile vektörleştirip FAISS `IndexFlatIP` üzerinde benzerlik araması yapan Python kodunu oluştur. API anahtarı koda açık yazılmasın, `getpass` ile alınsın.
+
+### Prompt 3 (Otomatik Test ve Gradio Arayüzü)
+> Belirlenen 10 test sorusunu hem `chunk_size=1000` hem de `chunk_size=300` indeksleriyle sırayla çalıştırıp karşılaştıran test döngüsünü ve son kullanıcıların soru sorabileceği örnek sorulu Gradio arayüzünü ekle.
+
+## Karşılaşılan Hatalar ve Çözümleri
+
+1. **Hata:** Test döngüsünde sabit model ismi çağrısı ve arka arkaya yapılan isteklerde (20 sorgu) API hız sınırı / model uyuşmazlığı nedeniyle `"Yanıt üretilirken geçici bir hata oluştu"` çıktısının alınması[cite: 8].
+   * **Çözüm:** `client.models.list()` fonksiyonu ile API anahtarının erişebildiği güncel Gemini Flash modellerini dinamik olarak listeleyen `aktif_modelleri_bul()` fonksiyonu eklendi, `429 / RESOURCE_EXHAUSTED` durumları için bekleme (retry) mekanizması kuruldu ve tüm 10 sorudan eksiksiz yanıt alındı[cite: 9].
+
+2. **Hata:** Belgelerde yer almayan sorularda modelin genel kültürle yorum yapma ihtimali.
+   * **Çözüm:** `temperature=0.1` olarak ayarlandı ve sistem talimatına belgede olmayan sorular için birebir `"Bu konu belgelerde geçmiyor."` kalıbını döndürme kuralı eklendi.

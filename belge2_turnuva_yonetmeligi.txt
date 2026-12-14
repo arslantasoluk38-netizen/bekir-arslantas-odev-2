@@ -1,0 +1,19 @@
+DOET ÜNİVERSİTELER ARASI ESPOR TURNUVA YÖNETMELİĞİ VE HAKEM KURALLARI
+
+1. GENEL TURNUVA FORMATI VE KATEGORİLER
+Dijital Oyun ve Espor Topluluğu tarafından düzenlenen resmi turnuvalar Güz ve Bahar dönemi olmak üzere yılda iki kez gerçekleştirilir. Turnuvalar 5v5 Takım Strateji Arenası ve 1v1 Hızlı Refleks Düellosu olmak üzere iki ana kategoride oynanır. Ön eleme maçları çevrimiçi olarak tek maç eleme (BO1) usulüyle, çeyrek final ve yarı final maçları üç maç üzerinden (BO3), büyük final karşılaşması ise beş maç üzerinden (BO5) oynanır.
+
+2. TAKIM KADROLARI VE KAYIT KURALLARI
+5v5 kategorisine katılacak takımlar en az 5 asil ve en fazla 2 yedek oyuncudan oluşmalıdır. Bir takımdaki tüm oyuncuların aynı üniversitenin kayıtlı öğrencisi olması şarttır. Turnuva kayıtları maç başlangıç tarihinden 7 gün önce kapanır; kayıt kapanışından sonra kadro değişikliği yalnızca sağlık raporu sunulması hâlinde Turnuva Direktörü onayıyla yapılabilir. Her takım kayıt sırasında bir Takım Kaptanı belirlemek zorundadır ve hakemlerle yalnızca Takım Kaptanı iletişim kurabilir.
+
+3. MAÇ SAATİ, GECİKME VE HÜKMEN MAĞLUBİYET
+Takımlar planlanan maç saatinden en az 15 dakika önce resmi turnuva lobisinde hazır bulunmalıdır. Maç başlangıç saatini 10 dakika geçmesine rağmen tam kadro lobide yer almayan takım o karşılaşmada hükmen mağlup (0-1) sayılır. BO3 veya BO5 serilerinde ilk maçtan sonra 15 dakika gecikme devam ederse takım serinin tamamından elenir.
+
+4. TEKNİK DURAKLATMA (PAUSE) VE BAĞLANTI SORUNLARI
+Her takımın bir maç boyunca toplam en fazla 10 dakikalık teknik duraklatma (pause) hakkı vardır. Teknik duraklatma yalnızca donanım arızası, internet kopması veya sunucu kaynaklı gecikme durumlarında kullanılabilir. Takımlar duraklatma sebebini anında maç sohbetinden başhakeme bildirmek zorundadır. Hakem onayı olmadan oyunu duraklatan veya 10 dakikalık süreyi aşan takıma ilk seferde uyarı, ikinci seferde tur kaybı cezası uygulanır.
+
+5. YASAKLI YAZILIMLAR VE HİLE DENETİMİ
+Turnuva maçlarında üçüncü parti makro programları, otomatik hedefleme araçları, ekran kaplama hileleri ve oyun dosyalarına müdahale eden her türlü yazılım kesinlikle yasaktır. Şüpheli durumlarda başhakem oyuncudan maç kaydını ve ekran görüntüsünü 30 dakika içinde sunmasını isteyebilir. Hile yaptığı tespit edilen oyuncu turnuvadan derhâl diskalifiye edilir, takımı hükmen mağlup sayılır ve oyuncu 1 yıl boyunca tüm üniversite turnuvalarından men edilir.
+
+6. ÖDÜL HAVUZU VE İTİRAZ SÜRECİ
+Turnuva şampiyonu olan takıma 15.000 TL değerinde teknoloji hediye çeki ve Şampiyonluk Kupası verilir. İkinci olan takıma 7.500 TL, üçüncü olan takıma ise 3.000 TL değerinde hediye çeki takdim edilir. Maç sonuçlarına veya hakem kararlarına yönelik itirazlar, ilgili maçın bitiminden itibaren en geç 2 saat içinde Takım Kaptanı tarafından yazılı olarak Turnuva Disiplin Kuruluna iletilmelidir. Kurul itirazları 24 saat içinde karara bağlar ve kurulun verdiği karar kesindir.
